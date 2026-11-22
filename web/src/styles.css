@@ -261,6 +261,31 @@ code {
   gap: 16px;
 }
 
+/* Recent reports list (worker home) */
+.report-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.report-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border, rgba(15, 27, 45, 0.1));
+}
+.report-list li:first-child {
+  border-top: none;
+}
+.report-title {
+  font-weight: 500;
+  margin: 0;
+}
+.report-meta {
+  white-space: nowrap;
+  text-align: right;
+}
+
 @media (max-width: 760px) {
   .dashboard {
     grid-template-columns: 1fr;

@@ -1,5 +1,6 @@
 import { useAuth } from '../auth/AuthContext'
 import { firstName, greeting, shiftName } from '../utils/greeting'
+import { RecentReports } from './RecentReports'
 
 // Phone screen 2 (Home). Placeholder for Week 1: the buttons come alive in Week 2.
 export function WorkerHome() {
@@ -45,7 +46,7 @@ export function WorkerHome() {
 
       <section className="card">
         <h2>Recent reports</h2>
-        <p className="muted small">Your reports will show here.</p>
+        <RecentReports />
       </section>
     </div>
   )

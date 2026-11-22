@@ -23,8 +23,18 @@ function renderAt(path: string) {
 }
 
 // Replace the real network with a fake answer, so tests don't need the API running.
+// The worker home also asks for "my reports"; that call gets an empty list.
 function fakeApi(status: number, body: unknown) {
-  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status })))
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url: string) =>
+      Promise.resolve(
+        url.endsWith('/api/incidents/mine')
+          ? new Response('[]', { status: 200 })
+          : new Response(JSON.stringify(body), { status }),
+      ),
+    ),
+  )
 }
 
 function logIn(email: string, password: string) {
