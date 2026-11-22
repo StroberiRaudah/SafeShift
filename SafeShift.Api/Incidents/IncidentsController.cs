@@ -68,7 +68,8 @@ public class IncidentsController(SafeShiftDbContext db) : ControllerBase   // bl
         // 5b. find this worker's incidents
         var incidents = await db.Incidents
             .Where(i => i.ReportedById == userId)     // filter: ReportedById equals userId
-            .OrderByDescending(i => i.ReportedAt)     // order: newest ReportedAt first
+            .OrderByDescending(i => i.ReportedAt)
+            .Select(i=> new IncidentSummary(i.Id, i.ReferenceNo, i.Type,i.Title, i.Severity,i.Status, i.ReportedAt))    // order: newest ReportedAt first
             .ToListAsync();                           // get many rows
 
         // 5c. (nothing to save, we're only reading)
